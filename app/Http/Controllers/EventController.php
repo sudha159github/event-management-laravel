@@ -9,7 +9,7 @@ class EventController extends Controller
 {
     public function index()
     {
-        $events = Event::all();
+        $events = Event::orderBy('event_date','asc')->get();
         return view('events.index', compact('events'));
     }
 
