@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EventController;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
     return view('welcome');
@@ -25,5 +26,29 @@ require __DIR__.'/auth.php';
 Route::get('/events', [EventController::class, 'index'])->name('events.index');;
 Route::get('/events/create', [EventController::class, 'create']);
 Route::post('/events', [EventController::class, 'store']);
+Route::get('/events/{event}', [EventController::class, 'show'])
+    ->name('events.show');
 
 
+    
+
+Route::middleware(['auth'])->group(function () {
+
+    Route::get('/events/{event}/edit', [EventController::class, 'edit'])
+        ->name('events.edit');
+
+    Route::put('/events/{event}', [EventController::class, 'update'])
+        ->name('events.update');
+
+    Route::delete('/events/{event}', [EventController::class, 'destroy'])
+        ->name('events.destroy');
+});
+
+Route::get('/events/{event}', [EventController::class, 'show'])
+    ->name('events.show');
+
+
+Route::post('/events/{event}/book',
+    [EventController::class, 'book'])
+    ->middleware('auth')
+    ->name('events.book');

@@ -17,4 +17,9 @@ class Event extends Model
         'ticket_price',
         'available_seats'
     ];
+    public function bookings()
+{
+    return $this->hasMany(Booking::class);
+}
+
 }
